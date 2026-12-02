@@ -67,8 +67,8 @@ export default async function ModeratorDashboardPage() {
               Welcome back
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#515151]">
-              Approve new candidate profiles before they appear on the website, and review interview
-              requests before candidates are notified.
+              Approve new candidate profiles before they appear on the website, and confirm or reject
+              interview requests (candidates no longer accept or decline in the app).
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
@@ -127,7 +127,8 @@ export default async function ModeratorDashboardPage() {
               <CardTitle className="text-base">Interview requests</CardTitle>
             </div>
             <CardDescription>
-              Approve or reject employer interview requests before candidates are notified.
+              Approve to confirm the interview, or reject the request. Candidates are notified when
+              confirmed.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -194,7 +195,7 @@ export default async function ModeratorDashboardPage() {
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ecf2ff] text-xs font-semibold text-[#4644b8]">
                   3
                 </span>
-                <span>After approval, the candidate is notified and can accept or decline the slot.</span>
+                <span>After you approve, the interview is confirmed and the candidate is notified with the details (view-only).</span>
               </li>
             </ol>
           </CardContent>

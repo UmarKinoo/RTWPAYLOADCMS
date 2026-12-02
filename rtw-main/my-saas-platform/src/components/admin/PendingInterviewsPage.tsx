@@ -527,10 +527,11 @@ export function PendingInterviewsPage({
       <AlertDialog open={approveDialogOpen} onOpenChange={setApproveDialogOpen}>
         <AlertDialogContent className="border-[#e5e5e5] sm:max-w-md">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-[#16252d]">Approve interview request</AlertDialogTitle>
+            <AlertDialogTitle className="text-[#16252d]">Confirm interview</AlertDialogTitle>
             <AlertDialogDescription className="text-[#515151]">
-              Confirm the interview slot below. You can adjust the date and time before approving —
-              the candidate and employer will be notified with the final schedule.
+              Approving confirms this interview. You can adjust the date and time below — the
+              candidate and employer will be notified with the final schedule (candidates do not
+              accept or decline in the app).
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="grid gap-3 py-2 sm:grid-cols-2">
@@ -571,7 +572,7 @@ export function PendingInterviewsPage({
               disabled={processingId != null}
               className="bg-[#4644b8] font-medium text-white hover:bg-[#3a3aa0] hover:text-white"
             >
-              {processingId != null ? 'Approving…' : 'Approve'}
+              {processingId != null ? 'Confirming…' : 'Confirm interview'}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -582,8 +583,8 @@ export function PendingInterviewsPage({
           <AlertDialogHeader>
             <AlertDialogTitle className="text-[#16252d]">Reject interview request?</AlertDialogTitle>
             <AlertDialogDescription className="text-[#515151]">
-              The employer and candidate will be notified. You can add an optional reason below for the
-              employer.
+              The employer will be notified (the candidate was never shown this pending request). You
+              can add an optional reason below for the employer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="grid gap-2 py-2">

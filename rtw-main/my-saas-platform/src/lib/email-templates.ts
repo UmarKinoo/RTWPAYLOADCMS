@@ -607,7 +607,8 @@ export interface InterviewInvitationEmailParams {
 }
 
 /**
- * Interview invitation email sent to candidate when an interview request is approved
+ * Interview confirmation email sent to candidate when a moderator approves a request.
+ * Candidates no longer accept/decline in-app — this is informational only.
  */
 export function interviewInvitationEmailTemplate(params: InterviewInvitationEmailParams): string {
   const appUrl = getAppUrl()
@@ -641,12 +642,12 @@ export function interviewInvitationEmailTemplate(params: InterviewInvitationEmai
     : ''
 
   const content = `
-    <h1 class="email-title">New Interview Invitation</h1>
+    <h1 class="email-title">Interview Confirmed</h1>
     <p class="email-content">
       Hi ${params.candidateFirstName},
     </p>
     <p class="email-content">
-      <strong>${params.employerName}</strong> has invited you to an interview via Ready to Work.
+      Your interview with <strong>${params.employerName}</strong> has been confirmed via Ready to Work.
     </p>
     <div class="alert alert-success">
       <strong>📅 ${formattedDate}</strong><br/>
@@ -654,7 +655,7 @@ export function interviewInvitationEmailTemplate(params: InterviewInvitationEmai
     </div>
     ${detailsHtml}
     <p class="email-content">
-      Log in to your dashboard to view full details, accept or decline, and manage your interviews.
+      Log in to your dashboard to view full details and any meeting link when available.
     </p>
     <div style="text-align: center;">
       <a href="${interviewsUrl}" class="button">View interview in dashboard</a>
@@ -665,7 +666,7 @@ export function interviewInvitationEmailTemplate(params: InterviewInvitationEmai
     </p>
   `
 
-  return baseEmailTemplate(content, 'New Interview Invitation - Ready to Work')
+  return baseEmailTemplate(content, 'Interview Confirmed - Ready to Work')
 }
 
 export interface InterviewModerationReviewEmailParams {

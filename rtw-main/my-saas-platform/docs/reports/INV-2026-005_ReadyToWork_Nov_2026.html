@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>INV-2026-005 — ReadyToWork — November 2026</title>
+<style>
+  @page { size: A4; margin: 36px 44px; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1a1a2e; margin: 0; font-size: 12.5px; }
+  h1 { font-size: 42px; letter-spacing: 1px; margin: 0; }
+  .invno { text-align: right; color: #3b46f1; font-weight: bold; font-size: 15px; }
+  .rule { border: none; border-top: 3px solid #3b46f1; margin: 6px 0 22px; }
+  .cols { display: flex; gap: 32px; margin-bottom: 24px; }
+  .col { flex: 1; }
+  .lbl { color: #3b46f1; font-weight: bold; font-size: 11px; letter-spacing: .5px; margin-bottom: 6px; }
+  .name { font-weight: bold; font-size: 14px; }
+  .muted { color: #6b7280; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: #3b46f1; color: #fff; text-align: left; padding: 10px 12px; font-size: 10.5px; letter-spacing: .5px; }
+  thead th.r, td.r { text-align: right; }
+  thead th.c, td.c { text-align: center; }
+  tbody td { padding: 12px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tbody tr:nth-child(odd) td { background: #f7f8ff; }
+  .desc-title { font-weight: bold; margin-bottom: 3px; }
+  .desc-sub { color: #6b7280; font-size: 11.5px; line-height: 1.45; }
+  .amt { font-weight: bold; }
+  .totals { width: 55%; margin-left: 45%; margin-top: 2px; }
+  .totals td { padding: 10px 12px; }
+  .totals tr.sub td { background: #f7f8ff; border-bottom: 1px solid #e5e7eb; }
+  .totals tr.tax td { border-bottom: 1px solid #e5e7eb; }
+  .totals tr.total td { background: #3b46f1; color: #fff; font-weight: bold; font-size: 15px; }
+  .section { margin-top: 22px; }
+  .section .lbl { margin-bottom: 6px; }
+  .section p { margin: 0; color: #374151; line-height: 1.55; }
+  .foot { text-align: center; color: #b0b4c0; margin-top: 28px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 11.5px; }
+  .callout { background: #eef0ff; border-left: 3px solid #3b46f1; padding: 10px 12px; margin: 0 0 18px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="invno"># INV-2026-005</div>
+  <h1>INVOICE</h1>
+  <hr class="rule">
+
+  <div class="cols">
+    <div class="col">
+      <div class="lbl">FROM</div>
+      <div class="name">Umar Kinoo</div>
+      <div class="muted">Independent Web Developer</div>
+      <div class="muted">Mauritius</div>
+    </div>
+    <div class="col">
+      <div class="lbl">BILL TO</div>
+      <div class="name">ReadyToWork</div>
+      <div class="muted">Attn: Aziz</div>
+    </div>
+    <div class="col">
+      <div class="lbl">INVOICE DETAILS</div>
+      <div><b>Invoice Date:</b> 02 December 2026</div>
+      <div><b>Due Date:</b> 09 December 2026</div>
+      <div><b>Contract Start:</b> 01 March 2026</div>
+      <div><b>Ref quote:</b> QUOTE-2026-001</div>
+      <div><b>Currency:</b> USD</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    Includes November 2026 maintenance retainer plus development from QUOTE-2026-001
+    (moderator tracking + Other job). Live calendar was quoted but not delivered — not billed.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:48%">DESCRIPTION</th>
+        <th class="c">PERIOD</th>
+        <th class="c">HOURS</th>
+        <th class="r">UNIT PRICE</th>
+        <th class="r">AMOUNT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="desc-title">Website Maintenance Retainer</div>
+          <div class="desc-sub">Monthly retainer — Next.js / Payload CMS 3.0 / Supabase. Up to 20 hrs: health checks, updates, security, SEO, support, deploy fixes, client QA &amp; ops support.</div>
+        </td>
+        <td class="c">November 2026</td>
+        <td class="c">Up to 20</td>
+        <td class="r">$350.00</td>
+        <td class="r amt">$350.00</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="desc-title">Moderator tracking (QUOTE-2026-001)</div>
+          <div class="desc-sub">Pending queue highlights the candidate; rejectedBy / outcome history; History page; Payload CMS “Open Moderator Dashboard” button. Rate $25/hr.</div>
+        </td>
+        <td class="c">Nov 2026</td>
+        <td class="c">5.0</td>
+        <td class="r">$25.00</td>
+        <td class="r amt">$125.00</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="desc-title">“Other job” on signup MVP (QUOTE-2026-001)</div>
+          <div class="desc-sub">Other + free text when role is not in the skills tree; customOtherJob; production nullability for primary_skill_id. Rate $25/hr.</div>
+        </td>
+        <td class="c">Nov 2026</td>
+        <td class="c">2.0</td>
+        <td class="r">$25.00</td>
+        <td class="r amt">$50.00</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="desc-title">Moderator-only interview confirmation</div>
+          <div class="desc-sub">Remove candidate Accept/Reject; moderator approve confirms the interview; emails, notifications, and labels updated. Rate $25/hr.</div>
+        </td>
+        <td class="c">Dec 2026</td>
+        <td class="c">4.0</td>
+        <td class="r">$25.00</td>
+        <td class="r amt">$100.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr class="sub"><td>Subtotal</td><td class="r">$625.00</td></tr>
+    <tr class="tax"><td>Tax / VAT</td><td class="r">$0.00</td></tr>
+    <tr class="total"><td>TOTAL DUE</td><td class="r">USD $625.00</td></tr>
+  </table>
+
+  <div class="section">
+    <div class="lbl">PAYMENT TERMS</div>
+    <p>Payment is due within 7 days of receipt of this invoice (by 09 December 2026). Please reference invoice number INV-2026-005 with your payment.</p>
+  </div>
+
+  <div class="section">
+    <div class="lbl">NOTES</div>
+    <p>
+      Retainer per Website Maintenance Services Agreement (25 February 2026). Feature work at USD $25/hr.
+      QUOTE-2026-001 live calendar (7h / $175) not billed. Pricing VAT experiment (reverted) not billed.
+    </p>
+  </div>
+
+  <div class="foot">Thank you for your business. — Umar Kinoo | Independent Web Developer</div>
+</body>
+</html>

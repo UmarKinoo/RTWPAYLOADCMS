@@ -90,17 +90,30 @@ export async function approveInterviewRequest(
 
     const now = new Date().toISOString()
 
+    // Moderator approve = final confirmation (candidates no longer Accept/Reject)
+    let outcomeHistory = appendInterviewOutcome(interview as Interview, {
+      at: now,
+      actor: 'moderator',
+      action: 'approved',
+      note: `Approved by user #${user.id}`,
+    })
+    outcomeHistory = appendInterviewOutcome(
+      { outcomeHistory } as Pick<Interview, 'outcomeHistory'>,
+      {
+        at: now,
+        actor: 'moderator',
+        action: 'accepted',
+        note: 'Confirmed by moderator (candidate response disabled)',
+      },
+    )
+
     // Update interview status and details
     const updateData: any = {
       status: 'scheduled',
       approvedAt: now,
       approvedBy: user.id,
-      outcomeHistory: appendInterviewOutcome(interview as Interview, {
-        at: now,
-        actor: 'moderator',
-        action: 'approved',
-        note: `Approved by user #${user.id}`,
-      }),
+      candidateAcceptedAt: now,
+      outcomeHistory,
     }
 
     if (data?.scheduledAt) {
@@ -150,15 +163,14 @@ export async function approveInterviewRequest(
       depth: 0,
     })
 
-    // Create notifications
-    // Candidate notification - New interview invitation (candidate doesn't know about approval process)
+    // Candidate notification — confirmed interview (view-only; no accept/reject)
     await payload.create({
       collection: 'notifications',
       data: {
         candidate: candidateId,
-        type: 'interview_request_approved', // Keep type for filtering, but message is about invitation
-        title: `Interview invitation from ${employer.companyName || employer.email || 'Employer'}`,
-        message: `You have received a new interview invitation from ${employer.companyName || employer.email}. Please review and respond.`,
+        type: 'interview_request_approved',
+        title: `Interview confirmed with ${employer.companyName || employer.email || 'Employer'}`,
+        message: `Your interview with ${employer.companyName || employer.email} has been confirmed. Open your dashboard for the date, time, and details.`,
         read: false,
         actionUrl: `/dashboard/interviews`,
       },
@@ -180,11 +192,11 @@ export async function approveInterviewRequest(
       })
       const emailResult = await sendEmail({
         to: candidateEmail,
-        subject: 'New Interview Invitation – Ready to Work',
+        subject: 'Interview Confirmed – Ready to Work',
         html,
       })
       if (!emailResult.success) {
-        console.error('[approveInterviewRequest] Failed to send interview invitation email to candidate:', emailResult.error)
+        console.error('[approveInterviewRequest] Failed to send interview confirmation email to candidate:', emailResult.error)
       }
     }
 
@@ -194,8 +206,8 @@ export async function approveInterviewRequest(
       data: {
         employer: employerId,
         type: 'interview_scheduled',
-        title: 'Interview Approved',
-        message: `Your interview request with ${candidate.firstName} ${candidate.lastName} has been approved.`,
+        title: 'Interview Confirmed',
+        message: `Your interview with ${candidate.firstName} ${candidate.lastName} has been confirmed.`,
         read: false,
         actionUrl: `/employer/dashboard?view=interviews&interviewId=${interviewId}`,
       },
