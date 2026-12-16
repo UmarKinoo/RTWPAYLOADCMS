@@ -7,6 +7,7 @@ import { Footer } from '@/components/homepage/blocks/Footer'
 import { HomepageSection } from '@/components/homepage/HomepageSection'
 import { CandidateCard } from '@/components/homepage/blocks/Candidates'
 import { AddToInterviewButton } from '@/components/employer/AddToInterviewButton'
+import { canViewFullCandidates, canRequestCandidateInterview } from '@/lib/candidates/access'
 import { getCandidateDetail } from '@/lib/candidates/candidate-detail'
 import { getCandidates } from '@/lib/payload/candidates'
 import { formatExperience, getNationalityFlag } from '@/lib/utils/candidate-utils'
@@ -113,7 +114,9 @@ export default async function CandidateDetailPage({ params: paramsPromise }: Arg
   }
 
   const userType = await getCurrentUserType()
-  const hasEmployerAccess = userType?.kind === 'employer'
+  // Employers + staff (moderator/admin) see full profiles; only employers can request interviews
+  const hasEmployerAccess = canViewFullCandidates(userType?.kind)
+  const canRequestInterview = canRequestCandidateInterview(userType?.kind)
 
   // Fetch similar candidates only when employer (for "Similar Candidates" block)
   const { candidates: allCandidates } = await getCandidates({ limit: 5 })
@@ -254,7 +257,7 @@ export default async function CandidateDetailPage({ params: paramsPromise }: Arg
             />
 
             {/* Add to Interview Button */}
-            <AddToInterviewButton candidate={candidate} />
+            {canRequestInterview && <AddToInterviewButton candidate={candidate} />}
           </div>
 
           {/* Right: Info Cards Grid */}

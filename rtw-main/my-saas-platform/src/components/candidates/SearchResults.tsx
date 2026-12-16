@@ -17,8 +17,10 @@ interface SearchResultsProps {
   locale: string
   currentPage: number
   searchParams: Record<string, string | undefined>
-  /** Employers see full cards + interview button; everyone else gets locked cards */
+  /** Employers and staff (moderator/admin) see full cards; everyone else gets locked cards */
   hasEmployerAccess?: boolean
+  /** Interview button is employer-only; defaults to hasEmployerAccess */
+  canRequestInterview?: boolean
 }
 
 export function SearchResults({
@@ -27,6 +29,7 @@ export function SearchResults({
   currentPage,
   searchParams,
   hasEmployerAccess = true,
+  canRequestInterview = hasEmployerAccess,
 }: SearchResultsProps) {
   const t = useTranslations('candidatesPage')
   const [candidates, setCandidates] = useState<CandidateListItem[]>([])
@@ -155,7 +158,7 @@ export function SearchResults({
                 displayLabel={hasEmployerAccess ? undefined : candidate.jobTitle}
               />
             </Link>
-            {hasEmployerAccess && <AddToInterviewButton candidate={candidate} variant="outline" />}
+            {canRequestInterview && <AddToInterviewButton candidate={candidate} variant="outline" />}
           </div>
         ))}
       </div>

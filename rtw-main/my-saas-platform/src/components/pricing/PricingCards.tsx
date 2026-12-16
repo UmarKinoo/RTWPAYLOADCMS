@@ -131,6 +131,11 @@ const PricingCard: React.FC<{ plan: Plan; onPurchase: (planSlug: string) => Prom
         {/* Price */}
         <p className="text-2xl sm:text-3xl md:text-4xl font-bold font-inter text-[#16252d] mb-4 sm:mb-5">
           {formatPrice()}
+          {plan.price !== null && (
+            <span className="ms-2 align-middle text-sm sm:text-base font-medium text-[#757575]">
+              ({t('vatNote')})
+            </span>
+          )}
         </p>
 
         {/* Features */}

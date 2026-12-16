@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils'
 import { getCandidates } from '@/lib/payload/candidates'
 import { formatExperience, getNationalityFlag } from '@/lib/utils/candidate-utils'
 import { getCurrentUserType } from '@/lib/currentUserType'
+import { canViewFullCandidates, canRequestCandidateInterview } from '@/lib/candidates/access'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { X } from 'lucide-react'
@@ -120,9 +121,10 @@ function ActiveFilterBadges(props: Readonly<{
 function CandidateGridCard(props: Readonly<{
   candidate: any
   hasEmployerAccess: boolean
+  canRequestInterview: boolean
   locale: string
 }>) {
-  const { candidate, hasEmployerAccess, locale } = props
+  const { candidate, hasEmployerAccess, canRequestInterview, locale } = props
   const name = `${candidate.firstName} ${candidate.lastName}`
   const card = (
     <CandidateCard
@@ -146,7 +148,7 @@ function CandidateGridCard(props: Readonly<{
         <Link href={`/candidates/${candidate.id}`} className="w-full" locale={locale}>
           {card}
         </Link>
-        <AddToInterviewButton candidate={candidate} variant="outline" />
+        {canRequestInterview && <AddToInterviewButton candidate={candidate} variant="outline" />}
       </div>
     )
   }
@@ -191,7 +193,9 @@ export default async function CandidatesPage({ params, searchParams }: Candidate
 
   const disciplineName = await getDisciplineNameForLocale(q.discipline, locale)
   const userType = await getCurrentUserType()
-  const hasEmployerAccess = userType?.kind === 'employer'
+  // Employers + staff (moderator/admin) see real profiles; only employers can request interviews
+  const hasEmployerAccess = canViewFullCandidates(userType?.kind)
+  const canRequestInterview = canRequestCandidateInterview(userType?.kind)
 
   let candidates: any[] = []
   let totalDocs = 0
@@ -287,6 +291,7 @@ export default async function CandidatesPage({ params, searchParams }: Candidate
               searchQuery={searchQuery}
               candidates={candidates}
               hasEmployerAccess={hasEmployerAccess}
+              canRequestInterview={canRequestInterview}
               locale={locale}
               t={t}
               currentPage={currentPage}
@@ -323,6 +328,7 @@ function CandidatesBody(props: Readonly<{
   searchQuery: string
   candidates: any[]
   hasEmployerAccess: boolean
+  canRequestInterview: boolean
   locale: string
   t: (key: string, vars?: Record<string, string | number>) => string
   currentPage: number
@@ -334,6 +340,7 @@ function CandidatesBody(props: Readonly<{
     searchQuery,
     candidates,
     hasEmployerAccess,
+    canRequestInterview,
     locale,
     t,
     currentPage,
@@ -349,6 +356,7 @@ function CandidatesBody(props: Readonly<{
         currentPage={currentPage}
         searchParams={searchParams}
         hasEmployerAccess={hasEmployerAccess}
+        canRequestInterview={canRequestInterview}
       />
     )
   }
@@ -361,6 +369,7 @@ function CandidatesBody(props: Readonly<{
               key={c.id}
               candidate={c}
               hasEmployerAccess={hasEmployerAccess}
+              canRequestInterview={canRequestInterview}
               locale={locale}
             />
           ))}

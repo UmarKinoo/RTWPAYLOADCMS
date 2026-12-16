@@ -6,6 +6,7 @@ import { getTranslations, getLocale } from 'next-intl/server'
 import { getCandidates } from '@/lib/payload/candidates'
 import { formatExperience, getNationalityFlag } from '@/lib/utils/candidate-utils'
 import { getCurrentUserType } from '@/lib/currentUserType'
+import { canViewFullCandidates } from '@/lib/candidates/access'
 import { CandidateCard } from './CandidatesClient'
 
 export interface CandidateCardProps {
@@ -35,7 +36,8 @@ export const Candidates: React.FC = async () => {
   const t = await getTranslations('homepage.candidates')
   const locale = await getLocale()
   const userType = await getCurrentUserType()
-  const hasEmployerAccess = userType?.kind === 'employer'
+  // Employers and staff (moderator/admin) see real candidate cards
+  const hasEmployerAccess = canViewFullCandidates(userType?.kind)
 
   const result = await getCandidates({ limit: 4, page: 1 })
   const candidates = result.candidates

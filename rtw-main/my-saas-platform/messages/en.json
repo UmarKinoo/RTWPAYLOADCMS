@@ -498,6 +498,7 @@
     },
     "cards": {
       "popular": "Popular",
+      "vatNote": "+15% VAT",
       "basic": "Basic",
       "standard": "Standard",
       "premium": "Premium",

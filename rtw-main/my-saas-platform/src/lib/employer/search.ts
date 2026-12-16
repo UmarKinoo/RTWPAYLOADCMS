@@ -6,6 +6,7 @@ import { getCurrentUserType } from '@/lib/currentUserType'
 import { query as dbQuery } from '@/lib/db'
 import type { BillingClass } from '@/lib/billing'
 import { CANDIDATES_PER_PAGE } from '@/lib/candidates/profile-status'
+import { canViewFullCandidates } from '@/lib/candidates/access'
 
 const MAX_SEARCH_RESULTS = 500
 
@@ -37,12 +38,14 @@ export async function searchCandidates(
   try {
     const payload = await getPayload({ config: await configPromise })
 
-    // Search is public. Employers get full results (and view tracking); everyone
-    // else (anonymous, candidates, admins) gets masked results — names and emails
-    // are withheld so profiles stay gated behind employer registration.
+    // Search is public. Employers get full results (and view tracking); moderators and
+    // admins get full results without tracking; everyone else (anonymous, candidates)
+    // gets masked results — names and emails are withheld so profiles stay gated
+    // behind employer registration.
     const userType = await getCurrentUserType()
     const employerId: number | null = userType?.kind === 'employer' ? userType.employer.id : null
     const hasEmployerAccess = employerId !== null
+    const canSeeIdentity = canViewFullCandidates(userType?.kind)
 
     if (!query || typeof query !== 'string') {
       throw new Error('Query is required')
@@ -362,9 +365,9 @@ export async function searchCandidates(
     return {
       candidates: finalCandidates.docs.map((candidate) => ({
         id: candidate.id,
-        // Identity fields are only sent to employers — public searches get gated cards
-        firstName: hasEmployerAccess ? candidate.firstName : '',
-        lastName: hasEmployerAccess ? candidate.lastName : '',
+        // Identity fields are only sent to employers/staff — public searches get gated cards
+        firstName: canSeeIdentity ? candidate.firstName : '',
+        lastName: canSeeIdentity ? candidate.lastName : '',
         jobTitle: candidate.jobTitle,
         location: candidate.location,
         nationality: candidate.nationality || '',
@@ -375,7 +378,7 @@ export async function searchCandidates(
             ? candidate.profilePicture.url || null
             : null,
         billingClass: (candidate.billingClass as BillingClass) || null,
-        email: hasEmployerAccess ? candidate.email || undefined : undefined, // Temporarily added
+        email: canSeeIdentity ? candidate.email || undefined : undefined, // Temporarily added
       })),
       total,
       totalPages,

@@ -4,7 +4,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { LogOut, ShieldCheck, LayoutDashboard, Inbox, Users, History } from 'lucide-react'
+import { LogOut, ShieldCheck, LayoutDashboard, Inbox, Users, History, Search } from 'lucide-react'
 import { clearAuthCookies } from '@/lib/auth'
 import { useState } from 'react'
 import { toast } from 'sonner'
@@ -123,6 +123,16 @@ export function ModeratorHeader({ kind }: Readonly<ModeratorHeaderProps>) {
             >
               <History className="mr-1.5 h-4 w-4" aria-hidden />
               History
+            </Button>
+          </Link>
+          <Link href={`/${locale}/candidates`}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-[#757575] hover:bg-[#f5f5f5] hover:text-[#16252d]"
+            >
+              <Search className="mr-1.5 h-4 w-4" aria-hidden />
+              Candidates
             </Button>
           </Link>
         </nav>
