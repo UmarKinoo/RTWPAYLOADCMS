@@ -51,10 +51,11 @@ const PLANS = [
     },
   },
   {
+    // Sold as "Premium" (slug kept so existing purchases/employers stay linked)
     slug: 'standard',
-    title: 'Standard',
-    title_en: 'Standard',
-    title_ar: 'الباقة القياسية',
+    title: 'Premium',
+    title_en: 'Premium',
+    title_ar: 'الباقة المميزة',
     price: 500,
     currency: 'SAR',
     entitlements: {
@@ -68,10 +69,12 @@ const PLANS = [
     },
   },
   {
+    // Retired 700 SAR plan — hidden from pricing and blocked at checkout (RETIRED_PLAN_SLUGS);
+    // kept because existing employers/purchases reference it.
     slug: 'premium',
-    title: 'Premium',
-    title_en: 'Premium',
-    title_ar: 'الباقة المميزة',
+    title: 'Premium (700 – retired)',
+    title_en: 'Premium (700 – retired)',
+    title_ar: 'الباقة المميزة (700 – متوقفة)',
     price: 700,
     currency: 'SAR',
     entitlements: {

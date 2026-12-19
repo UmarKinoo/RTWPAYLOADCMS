@@ -20,6 +20,16 @@ export interface Plan {
 }
 
 /**
+ * Plans no longer sold. Kept in the DB because existing employers/purchases reference them,
+ * but hidden from the pricing page and blocked at checkout.
+ */
+export const RETIRED_PLAN_SLUGS: readonly string[] = ['premium']
+
+export function isRetiredPlan(slug: string | null | undefined): boolean {
+  return !!slug && RETIRED_PLAN_SLUGS.includes(slug)
+}
+
+/**
  * Get localized plan title
  */
 // Type for plan with localized title field
@@ -62,7 +72,7 @@ export const getPlans = (locale: string = 'en') =>
         sort: 'price', // Sort by price ascending
       })
 
-      return result.docs.map((doc) => ({
+      return result.docs.filter((doc) => !isRetiredPlan(doc.slug)).map((doc) => ({
         id: doc.id,
         slug: doc.slug,
         title: getLocalizedPlanTitle(doc as unknown as PlanWithLocalizedTitle, locale),

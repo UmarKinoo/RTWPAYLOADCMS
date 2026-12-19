@@ -26,7 +26,7 @@ const PricingCard: React.FC<{ plan: Plan; onPurchase: (planSlug: string) => Prom
   const [isLoading, setIsLoading] = useState(false)
   const t = useTranslations('pricing.cards')
   const isCustom = plan.entitlements.isCustom
-  const isPopular = plan.slug === 'premium'
+  const isPopular = plan.slug === 'standard'
 
   const handleClick = async () => {
     if (isCustom) {
@@ -51,7 +51,6 @@ const PricingCard: React.FC<{ plan: Plan; onPurchase: (planSlug: string) => Prom
   const getSubtitle = () => {
     if (plan.slug === 'basic') return t('basicSubtitle')
     if (plan.slug === 'standard') return t('standardSubtitle')
-    if (plan.slug === 'premium') return t('premiumSubtitle')
     if (plan.slug === 'custom') return ''
     return ''
   }
@@ -98,9 +97,7 @@ const PricingCard: React.FC<{ plan: Plan; onPurchase: (planSlug: string) => Prom
         ? t('basic')
         : plan.slug === 'standard'
           ? t('standard')
-          : plan.slug === 'premium'
-            ? t('premium')
-            : plan.title
+          : plan.title
 
   return (
     <Card
@@ -218,24 +215,17 @@ export const PricingCards: React.FC<PricingCardsProps> = ({
     }
   }
 
-  const paidPlans = plans.filter((p) => !p.entitlements.isCustom)
-  const customPlans = plans.filter((p) => p.entitlements.isCustom)
+  // Basic → Premium → Business, all in one row
+  const orderedPlans = [
+    ...plans.filter((p) => !p.entitlements.isCustom),
+    ...plans.filter((p) => p.entitlements.isCustom),
+  ]
 
   return (
     <HomepageSection className="pb-12 sm:pb-16 md:pb-20">
-      {/* First Row - paid plans */}
-      {paidPlans.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-4 sm:mb-5 md:mb-6 pt-4">
-          {paidPlans.map((plan) => (
-            <PricingCard key={plan.id} plan={plan} onPurchase={handlePurchase} />
-          ))}
-        </div>
-      )}
-
-      {/* Second Row - Business / custom */}
-      {customPlans.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 lg:max-w-[66%] mx-auto">
-          {customPlans.map((plan) => (
+      {orderedPlans.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 pt-4">
+          {orderedPlans.map((plan) => (
             <PricingCard key={plan.id} plan={plan} onPurchase={handlePurchase} />
           ))}
         </div>

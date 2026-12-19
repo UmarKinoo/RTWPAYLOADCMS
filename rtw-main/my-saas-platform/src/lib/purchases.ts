@@ -8,6 +8,7 @@ import { sendPayment } from '@/lib/myfatoorah'
 import { getServerSideURL } from '@/utilities/getURL'
 import { buildPlanPurchaseMessage, computePlanExpiresAt } from '@/lib/plan-access'
 import { priceBreakdown } from '@/lib/vat'
+import { isRetiredPlan } from '@/lib/payload/plans'
 
 export interface MockPurchaseResponse {
   success: boolean
@@ -44,6 +45,9 @@ export async function startPayment(planSlug: string): Promise<StartPaymentRespon
     })
     if (plans.docs.length === 0) return { success: false, error: 'Plan not found' }
     const plan = plans.docs[0]
+    if (isRetiredPlan(plan.slug)) {
+      return { success: false, error: 'This plan is no longer available.' }
+    }
     if (plan.entitlements?.isCustom) {
       return { success: false, error: 'Custom plans require a request form.' }
     }
@@ -190,6 +194,10 @@ export async function mockPurchase(planSlug: string): Promise<MockPurchaseRespon
     }
 
     const plan = plans.docs[0]
+
+    if (isRetiredPlan(plan.slug)) {
+      return { success: false, error: 'This plan is no longer available.' }
+    }
 
     // Don't process custom plans - they should route to request form
     if (plan.entitlements?.isCustom) {
